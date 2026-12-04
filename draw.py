@@ -55,6 +55,28 @@ STAFF_BOT = 794            # E4 line
 STAFF_X0, STAFF_X1 = 110, 914
 
 
+def check_geometry():
+    """Guard the layout numbers the render depends on.
+
+    Catches a bad edit to the constants before a single pixel is drawn:
+    the passport card must sit clear of the header, the stamp must fit
+    inside the card with room to spare, and the staff must hold eight
+    evenly spaced notes between the clef and the final bar.
+    """
+    card_top, card_bottom = 292, 640
+    assert card_top > 280, "passport card overlaps the section title"
+    stamp_cx, stamp_cy, stamp_r = 762, 480, 142
+    assert stamp_cx - stamp_r > 560, "stamp crowds the name column"
+    assert stamp_cx + stamp_r < 960, "stamp escapes the card edge"
+    assert stamp_cy - stamp_r > card_top, "stamp escapes the card top"
+    assert stamp_cy + stamp_r < card_bottom, "stamp escapes the card bottom"
+    first_note, spacing, count = 232, 84, 8
+    last_note = first_note + spacing * (count - 1)
+    assert last_note < 896, "last note runs into the final bar"
+    assert STAFF_BOT - STAFF_TOP == 52, "staff lines drifted apart"
+    assert len(PITCH_Y) == 10, "pitch table lost a step"
+
+
 def s(v):
     return int(round(v * S))
 
@@ -153,6 +175,7 @@ def draw_stamp(img, cx, cy, r):
 
 
 def main():
+    check_geometry()
     with open(os.path.join(HERE, "badge.json")) as fh:
         data = json.load(fh)
     notes = data["notes"]

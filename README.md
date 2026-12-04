@@ -58,6 +58,17 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py   # writes out/entry.png
 the 1024x1024 IHDR and the 1 MiB cap, then copies `entry.png` to
 `$MAKEFUN_OUTPUT_DIR/entry.png`.
 
+## Verify
+
+```sh
+python3 verify.py   # badge data, PNG gate, determinism, runner — all in one
+```
+
+`verify.py` checks the badge data (eight notes, sequence agrees, nine
+beats), the PNG gate, that two renders hash identically, and that
+`main.py` ships the rendered bytes unchanged. It exits non-zero on the
+first failed check.
+
 ## Entry
 
 - Competition: https://make.fun/bounty/u-akun-cuan-first-note-badge-presentation-sprint-43a29b52
