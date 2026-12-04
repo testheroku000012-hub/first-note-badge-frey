@@ -45,7 +45,8 @@ PYTHONHASHSEED=0 python3 draw.py   # draws entry.png, 1024x1024, < 1 MiB
 `draw.py` reads the passport from `badge.json` and uses Pillow with the
 DejaVu and Noto Music fonts, supersamples at 4x and downsamples with
 LANCZOS. Two runs with `PYTHONHASHSEED=0` produce byte-identical
-`entry.png` (verified by sha256).
+`entry.png` (verified by sha256). The render is fully offline and
+deterministic — no network, no clock, no randomness.
 
 ## Run
 
